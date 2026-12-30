@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Aathibarathan M. is a final-year Computer Science and Engineering student focused on cybersecurity, software development, and network intrusion detection.">
+  <title>Aathibarathan M. | Cybersecurity &amp; Software Engineering</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --surface: #111a2d;
+      --surface-raised: #16223a;
+      --ink: #f4f7fc;
+      --muted: #a9b6cb;
+      --line: rgba(176, 197, 226, .16);
+      --accent: #70e2c6;
+      --accent-blue: #91b8ff;
+      --content: 1120px;
+      --radius: 18px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 78% 2%, rgba(50, 103, 173, .20), transparent 35rem),
+        radial-gradient(ellipse at 8% 30%, rgba(25, 117, 110, .10), transparent 28rem),
+        var(--bg);
+      font: 400 16px/1.7 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
+    p { margin: 0; }
+    .container { width: min(var(--content), calc(100% - 2.5rem)); margin-inline: auto; }
+    .skip-link {
+      position: absolute; top: .7rem; left: .7rem; z-index: 10;
+      padding: .65rem .9rem; transform: translateY(-180%);
+      border-radius: 8px; color: var(--bg); background: var(--accent); font-weight: 700;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header { border-bottom: 1px solid var(--line); }
+    .topbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; font-weight: 750; letter-spacing: -.02em; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border: 1px solid rgba(112, 226, 198, .45); border-radius: 11px;
+      color: var(--accent); background: rgba(112, 226, 198, .08); font-size: .85rem;
+    }
+    .nav { display: flex; align-items: center; gap: clamp(.8rem, 2.5vw, 1.7rem); }
+    .nav a { color: var(--muted); text-decoration: none; font-size: .9rem; transition: color .18s ease; }
+    .nav a:hover { color: var(--ink); }
+    .nav .nav-contact { color: var(--accent); }
+
+    .hero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, .8fr); align-items: center; gap: 4rem; padding-block: clamp(4.5rem, 11vw, 8rem); }
+    .eyebrow { color: var(--accent); font-size: .76rem; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
+    h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -.035em; }
+    h1 { margin-top: 1rem; font-size: clamp(3rem, 8vw, 6.2rem); font-weight: 750; }
+    h1 span { color: var(--accent); }
+    .hero-copy { max-width: 680px; margin-top: 1.5rem; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.23rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+    .button {
+      min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+      padding: .65rem 1rem; border: 1px solid var(--line); border-radius: 10px;
+      color: var(--ink); background: rgba(255, 255, 255, .025); text-decoration: none; font-size: .92rem; font-weight: 650;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); border-color: rgba(112, 226, 198, .5); background: rgba(112, 226, 198, .07); }
+    .button.primary { border-color: var(--accent); color: #09131d; background: var(--accent); }
+    .button.primary:hover { background: #8cebd3; }
+    .hero-note {
+      padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(22, 34, 58, .95), rgba(17, 26, 45, .82));
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .16);
+    }
+    .note-label { color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .note-title { margin-top: .6rem; font-size: 1.22rem; font-weight: 700; }
+    .note-copy { margin-top: .65rem; color: var(--muted); font-size: .92rem; }
+    .note-rule { height: 1px; margin: 1.3rem 0; background: var(--line); }
+    .quick-facts { display: grid; gap: .65rem; }
+    .quick-fact { display: flex; justify-content: space-between; gap: 1rem; font-size: .86rem; }
+    .quick-fact span:first-child { color: var(--muted); }
+    .quick-fact span:last-child { text-align: right; }
+
+    .section { padding-block: clamp(3.5rem, 7vw, 5.6rem); border-top: 1px solid var(--line); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; }
+    .section-heading h2 { margin-top: .5rem; font-size: clamp(1.8rem, 4vw, 2.45rem); }
+    .section-intro { max-width: 440px; color: var(--muted); font-size: .95rem; }
+
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .project-card {
+      position: relative; overflow: hidden; padding: clamp(1.25rem, 3vw, 1.7rem);
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+    }
+    .project-card.featured { grid-column: 1 / -1; background: linear-gradient(120deg, rgba(22, 34, 58, .98), rgba(17, 26, 45, .96)); }
+    .project-card.featured::after {
+      content: ""; position: absolute; width: 230px; height: 230px; right: -90px; top: -115px;
+      border: 1px solid rgba(112, 226, 198, .16); border-radius: 50%; box-shadow: 0 0 0 28px rgba(112, 226, 198, .035), 0 0 0 58px rgba(112, 226, 198, .025); pointer-events: none;
+    }
+    .project-topline { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+    .project-type { color: var(--accent-blue); font-size: .72rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .project-status { padding: .22rem .6rem; border: 1px solid rgba(112, 226, 198, .28); border-radius: 999px; color: var(--accent); font-size: .72rem; white-space: nowrap; }
+    .project-card h3 { font-size: 1.28rem; }
+    .project-card p { margin-top: .8rem; color: var(--muted); font-size: .94rem; }
+    .project-details { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.2rem; }
+    .project-detail { padding-top: .9rem; border-top: 1px solid var(--line); }
+    .project-detail strong { display: block; margin-bottom: .2rem; color: var(--ink); font-size: .8rem; }
+    .project-detail span { color: var(--muted); font-size: .86rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
+    .tag { padding: .28rem .62rem; border: 1px solid var(--line); border-radius: 7px; color: #c8d4e8; font-size: .75rem; }
+
+    .experience-list { display: grid; gap: 1rem; }
+    .experience-item { display: grid; grid-template-columns: 200px 1fr; gap: 1.5rem; padding: 1.35rem 1.5rem; border: 1px solid var(--line); border-radius: 14px; background: rgba(17, 26, 45, .72); }
+    .experience-date { color: var(--accent); font-size: .85rem; font-weight: 650; }
+    .experience-item h3 { font-size: 1.08rem; }
+    .experience-company { margin-top: .2rem; color: var(--muted); font-size: .88rem; }
+    .experience-item ul { margin: .8rem 0 0; padding-left: 1.15rem; color: var(--muted); font-size: .92rem; }
+    .experience-item li + li { margin-top: .3rem; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .skill-card { padding: 1.25rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .skill-card h3 { color: var(--accent-blue); font-size: .9rem; letter-spacing: 0; }
+    .skill-card p { margin-top: .55rem; color: var(--muted); font-size: .9rem; }
+
+    .credentials-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 1rem; }
+    .credential-panel { padding: clamp(1.25rem, 3vw, 1.7rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .credential-panel h3 { font-size: 1.1rem; }
+    .education-line { padding-top: 1rem; margin-top: 1rem; border-top: 1px solid var(--line); }
+    .education-line strong { display: block; font-size: .95rem; }
+    .education-line span { display: block; margin-top: .25rem; color: var(--muted); font-size: .88rem; }
+    .cert-list { display: grid; gap: .7rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+    .cert-list li { position: relative; padding-left: 1.25rem; color: var(--muted); font-size: .9rem; }
+    .cert-list li::before { content: ""; position: absolute; left: 0; top: .65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+    .contact-panel {
+      display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+      padding: clamp(1.5rem, 4vw, 2.5rem); border: 1px solid rgba(112, 226, 198, .25); border-radius: var(--radius);
+      background: linear-gradient(120deg, rgba(22, 34, 58, .96), rgba(17, 26, 45, .96));
+    }
+    .contact-panel h2 { margin-top: .5rem; font-size: clamp(1.65rem, 4vw, 2.3rem); }
+    .contact-panel p { max-width: 520px; margin-top: .7rem; color: var(--muted); }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: .65rem; flex-shrink: 0; }
+    .site-footer { padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: .82rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 1rem; }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 2rem; padding-block: 4rem; }
+      .hero-note { max-width: 560px; }
+      .section-heading { display: block; }
+      .section-intro { margin-top: .8rem; }
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(var(--content), calc(100% - 1.5rem)); }
+      .topbar { min-height: 68px; align-items: flex-start; flex-direction: column; justify-content: center; gap: .65rem; padding-block: .8rem; }
+      .nav { width: 100%; justify-content: space-between; gap: .5rem; }
+      .nav a { font-size: .78rem; }
+      .project-grid, .credentials-grid, .skills-grid { grid-template-columns: 1fr; }
+      .project-card.featured { grid-column: auto; }
+      .project-details { grid-template-columns: 1fr; }
+      .experience-item { grid-template-columns: 1fr; gap: .5rem; padding: 1.15rem; }
+      .hero { padding-block: 3.5rem; }
+      .hero-actions .button { flex: 1 1 auto; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container topbar">
+      <a class="brand" href="#top" aria-label="Aathibarathan M. home">
+        <span class="brand-mark" aria-hidden="true">AM</span>
+        <span>Aathibarathan M.</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a class="nav-contact" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container hero" id="top" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Cybersecurity · Software Engineering</p>
+        <h1 id="hero-title">Aathibarathan <span>M.</span></h1>
+        <p class="hero-copy">Final-year Computer Science and Engineering student focused on cybersecurity and software development. I build practical tools, assess application and network security, and am currently developing a real-time Network Intrusion Detection System.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="mailto:aathibarathan077@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://github.com/Aathibarathan" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://www.linkedin.com/in/aathi-barathan-57314a311" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="button" href="assets/Aathibarathan_M_Resume.pdf" download>Download resume <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <aside class="hero-note" aria-label="Current focus and contact details">
+        <p class="note-label">Current focus</p>
+        <p class="note-title">Real-Time Network Intrusion Detection</p>
+        <p class="note-copy">Anomaly-based detection with live packet capture, flow-level features, machine learning, and a real-time monitoring interface.</p>
+        <div class="note-rule"></div>
+        <div class="quick-facts">
+          <div class="quick-fact"><span>Based in</span><span>Rajapalayam, Tamil Nadu</span></div>
+          <div class="quick-fact"><span>Looking for</span><span>SDE-1 · Cybersecurity</span></div>
+          <div class="quick-fact"><span>Email</span><span><a href="mailto:aathibarathan077@gmail.com">aathibarathan077@gmail.com</a></span></div>
+          <div class="quick-fact"><span>Phone</span><span><a href="tel:+917397175810">+91 73971 75810</a></span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">Selected work</p><h2 id="projects-title">Projects</h2></div>
+          <p class="section-intro">A mix of security assessment, detection engineering, and applied AI work from my academic and personal projects.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card featured">
+            <div class="project-topline"><span class="project-type">Final-year capstone · Team project</span><span class="project-status">In progress</span></div>
+            <h3>Real-Time Network Intrusion Detection System</h3>
+            <p>Building an anomaly-based NIDS that covers live packet capture, flow-level feature extraction, and machine-learning detection. The system pairs detection with a real-time monitoring interface and PostgreSQL storage for alerts and flow data.</p>
+            <div class="project-details">
+              <div class="project-detail"><strong>Detection pipeline</strong><span>Packet capture, flow features, and ML detection</span></div>
+              <div class="project-detail"><strong>Monitoring and storage</strong><span>Live dashboard, alert handling, and flow storage</span></div>
+            </div>
+            <div class="tags" aria-label="Technologies"><span class="tag">Python</span><span class="tag">Scapy</span><span class="tag">CICFlowMeter</span><span class="tag">scikit-learn</span><span class="tag">PyTorch</span><span class="tag">FastAPI</span><span class="tag">WebSockets</span><span class="tag">Streamlit</span><span class="tag">PostgreSQL</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-topline"><span class="project-type">Security testing</span></div>
+            <h3>Vulnerability Assessment</h3>
+            <p>Assessed web applications and network systems with common security testing tools and methodologies. Prepared findings with risk severity and practical remediation recommendations.</p>
+            <div class="tags" aria-label="Tools and methods"><span class="tag">Nmap</span><span class="tag">Burp Suite</span><span class="tag">OWASP ZAP</span><span class="tag">Nikto</span><span class="tag">OWASP Top 10</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-topline"><span class="project-type">Applied AI</span></div>
+            <h3>ReLoop AI</h3>
+            <p>Developed an AI-powered application concept to automate processes and generate data-driven insights, integrating AI and machine-learning techniques to identify patterns and support decisions.</p>
+            <div class="tags" aria-label="Project focus"><span class="tag">AI / ML</span><span class="tag">Pattern identification</span><span class="tag">Data insights</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">Hands-on work</p><h2 id="experience-title">Experience</h2></div>
+          <p class="section-intro">Internship experience across web development and cybersecurity testing.</p>
+        </div>
+        <div class="experience-list">
+          <article class="experience-item">
+            <p class="experience-date">June – July 2026</p>
+            <div>
+              <h3>Web Development Intern</h3>
+              <p class="experience-company">Ayyan Info Tech</p>
+              <ul><li>Developed responsive web applications with user-friendly interfaces.</li><li>Debugged, tested, and improved application functionality and performance.</li></ul>
+            </div>
+          </article>
+          <article class="experience-item">
+            <p class="experience-date">January – February 2025</p>
+            <div>
+              <h3>Cybersecurity Intern</h3>
+              <p class="experience-company">Codec Technologies</p>
+              <ul><li>Performed vulnerability assessment and security testing on web applications and network systems.</li><li>Analyzed vulnerabilities with Burp Suite, Nmap, and OWASP ZAP and recommended security improvements.</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">Toolkit</p><h2 id="skills-title">Technical skills</h2></div>
+          <p class="section-intro">Languages, security tools, platforms, and development technologies used across coursework, internships, and projects.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card"><h3>Programming</h3><p>Python, Java, C, C++, SQL, HTML, CSS</p></article>
+          <article class="skill-card"><h3>Security tools</h3><p>Burp Suite, Nmap, Wireshark, OWASP ZAP, Nikto</p></article>
+          <article class="skill-card"><h3>Development</h3><p>FastAPI, MongoDB, Supabase, Git, GitHub</p></article>
+          <article class="skill-card"><h3>Networking</h3><p>TCP/IP, DNS, HTTP/HTTPS, OSI model, Network Security</p></article>
+          <article class="skill-card"><h3>Operating systems</h3><p>Linux, Windows, Kali Linux</p></article>
+          <article class="skill-card"><h3>Capstone technologies</h3><p>Scapy, CICFlowMeter, scikit-learn, PyTorch, WebSockets, Streamlit, PostgreSQL</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">Background</p><h2 id="education-title">Education &amp; certifications</h2></div>
+        </div>
+        <div class="credentials-grid">
+          <article class="credential-panel">
+            <h3>Education</h3>
+            <div class="education-line"><strong>B.E. Computer Science and Engineering (Cybersecurity)</strong><span>AAA College of Engineering and Technology, Sivakasi</span><span>2023 – 2027 (expected) · CGPA 7.59</span></div>
+            <div class="education-line"><strong>HSC, Computer Science Group</strong><span>P.A.C.M Higher Secondary School, Rajapalayam</span><span>March 2023 · 78.2%</span></div>
+          </article>
+          <article class="credential-panel">
+            <h3>Certifications</h3>
+            <ul class="cert-list">
+              <li>NPTEL — Network Security</li>
+              <li>Red Hat — Getting Started with Linux Fundamentals (RH104)</li>
+              <li>Cisco Academy — Network Basics</li>
+              <li>IBM — Ethical Considerations for Generative AI</li>
+              <li>Web Development Certificate</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <p class="eyebrow">Let’s connect</p>
+            <h2 id="contact-title">Open to the next opportunity.</h2>
+            <p>I’m looking for SDE-1 and cybersecurity engineering roles. Reach out to discuss a role, project, or collaboration.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="button primary" href="mailto:aathibarathan077@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+            <a class="button" href="tel:+917397175810">Call <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Aathibarathan M. · Rajapalayam, Tamil Nadu</span>
+      <span>Built for GitHub Pages</span>
+    </div>
+  </footer>
+</body>
+</html>
